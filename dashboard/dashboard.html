@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PitchCraft | Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo">PC</div>
+    <h2>PitchCraft</h2>
+
+    <nav class="menu">
+      <a href="#" class="active">Dashboard</a>
+      <a href="../index.html">Create Pitch</a>
+    </nav>
+
+    <a href="../loginpage/login.html"><button class="logout">Logout</button></a>
+  </aside>
+
+  <!-- Main Content -->
+  <section class="main">
+    <header>
+      <h1>Welcome, Owais 👋</h1>
+      <div class="user">
+        <img src="https://i.pravatar.cc/150?img=47" alt="User Avatar" />
+        <span>Owais Memon</span>
+      </div>
+    </header>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Generate New Pitch</h3>
+        <p>Use AI to instantly create a startup name, tagline, and elevator pitch.</p>
+       <a href="../index.html"> <button class="create-btn">Create Pitch</button></a>
+      </div>
+  </section>
+  <script>
+  function logout() {
+    localStorage.removeItem("loggedInUser");
+    window.location.href = "login.html";
+  }
+</script>
+
+<!-- <button onclick="logout()">Logout</button> -->
+
+</body>
+</html>

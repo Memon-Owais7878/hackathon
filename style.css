@@ -1,0 +1,132 @@
+   * {
+      box-sizing: border-box;
+      font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #f0f9ff, #fff7ed);
+    }
+
+    .login-container {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      padding: 40px 35px;
+      text-align: center;
+    }
+
+    .logo {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      margin: 0 auto 15px;
+      background: linear-gradient(135deg, #38bdf8, #fca5a5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 22px;
+      box-shadow: 0 4px 10px rgba(56, 189, 248, 0.3);
+    }
+
+    h2 {
+      margin: 10px 0 5px;
+      color: #0ea5e9;
+    }
+
+    p {
+      color: #64748b;
+      font-size: 14px;
+      margin-bottom: 30px;
+    }
+
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 15px;
+      background-color: #f8fafc;
+      transition: all 0.25s ease;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+    }
+
+    .actions {
+      text-align: right;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+
+    .actions a {
+      color: #0ea5e9;
+      text-decoration: none;
+    }
+
+    .actions a:hover {
+      text-decoration: underline;
+    }
+
+    button {
+      margin-top: 25px;
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      color: white;
+      background: linear-gradient(90deg, #38bdf8, #86efac);
+      transition: all 0.25s ease;
+    }
+
+    button:hover {
+      background: linear-gradient(90deg, #0ea5e9, #4ade80);
+      box-shadow: 0 4px 20px rgba(56, 189, 248, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .extra-links {
+      margin-top: 25px;
+      font-size: 14px;
+      color: #475569;
+    }
+
+    .extra-links a {
+      color: #0ea5e9;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .extra-links a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+
+    @media (max-width: 480px) {
+      .login-container {
+        padding: 30px 20px;
+        border-radius: 15px;
+      }
+    }

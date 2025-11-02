@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PitchCraft | Pitch Result</title>
+<link rel="stylesheet" href="generatedpitch.css">
+</head>
+
+<body>
+  <div class="container">
+    <div class="logo">PC</div>
+    <h2>Your Generated Pitch</h2>
+
+    <form id="resultForm">
+      <label for="startupName">Startup Name</label>
+      <input type="text" id="startupName" value="EcoSpark Labs" />
+
+      <label for="tagline">Tagline</label>
+      <input type="text" id="tagline" value="Powering a cleaner tomorrow, today." />
+
+      <label for="pitchText">Pitch Description</label>
+      <textarea id="pitchText">
+EcoSpark Labs develops affordable, solar-powered energy systems for small businesses. Our mission is to make clean energy accessible, practical, and sustainable for everyone.
+      </textarea>
+
+      <div class="buttons">
+        <button type="button" class="save-btn" id="saveBtn">💾 Save Changes</button>
+       <a href="./generatedpitch.html"> <button type="button" class="regen-btn" id="regenBtn">🔁 Regenerate Pitch</button></a>
+      </div>
+
+      <button class="copy-btn" id="copyBtn">📋 Copy Pitch</button>
+    </form>
+
+    <footer>© 2025 PitchCraft — Empowering your startup ideas 💡</footer>
+  </div>
+
+  <script>
+    const saveBtn = document.getElementById("saveBtn");
+    const regenBtn = document.getElementById("regenBtn");
+    const copyBtn = document.getElementById("copyBtn");
+
+    const nameField = document.getElementById("startupName");
+    const taglineField = document.getElementById("tagline");
+    const pitchField = document.getElementById("pitchText");
+
+    // Save changes simulation
+    saveBtn.addEventListener("click", () => {
+      alert("✅ Pitch saved successfully!");
+    });
+
+    // Regenerate mock example (you can later connect this to AI API)
+    regenBtn.addEventListener("click", () => {
+      pitchField.value =
+        "⚡ Generating a new creative pitch...\n\nPlease wait a moment...";
+      setTimeout(() => {
+        nameField.value = "NovaRise";
+        taglineField.value = "Innovation that uplifts the world.";
+        pitchField.value =
+          "NovaRise is an AI-driven platform that empowers creators and entrepreneurs to launch innovative solutions that inspire global progress.";
+      }, 1500);
+    });
+
+    // Copy pitch
+    copyBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      const textToCopy =
+        `Startup: ${nameField.value}\nTagline: ${taglineField.value}\n\nPitch:\n${pitchField.value}`;
+      navigator.clipboard.writeText(textToCopy);
+      copyBtn.textContent = "✅ Copied!";
+      setTimeout(() => (copyBtn.textContent = "📋 Copy Pitch"), 2000);
+    });
+  </script>
+</body>
+</html>

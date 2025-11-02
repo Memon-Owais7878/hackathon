@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PitchCraft | Export Pitch</title>
+<link rel="stylesheet" href="export page.css">
+</head>
+
+<body>
+  <div class="container">
+    <div class="logo">PC</div>
+    <h2>Export Your Pitch</h2>
+
+    <pre id="pitchContent">
+Startup: NovaRise
+Tagline: Innovation that uplifts the world.
+
+Pitch:
+NovaRise is an AI-driven platform that empowers creators and entrepreneurs to launch innovative solutions that inspire global progress.
+    </pre>
+
+    <div class="buttons">
+      <button class="pdf-btn" id="exportPDF">📄 Export as PDF</button>
+      <button class="txt-btn" id="exportTXT">📝 Export as TXT</button>
+    </div>
+
+    <footer>© 2025 PitchCraft — Export your ideas effortlessly ✨</footer>
+  </div>
+
+  <script>
+    // Export as TXT
+    document.getElementById("exportTXT").addEventListener("click", () => {
+      const content = document.getElementById("pitchContent").innerText;
+      const blob = new Blob([content], { type: "text/plain" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "PitchCraft_Pitch.txt";
+      link.click();
+    });
+
+    // Export as PDF (requires print dialog)
+    document.getElementById("exportPDF").addEventListener("click", () => {
+      window.print(); // Quick export as PDF using browser's print function
+    });
+  </script>
+</body>
+</html>

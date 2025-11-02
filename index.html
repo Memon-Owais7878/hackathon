@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PitchCraft | Login</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="login-container">
+    <div class="logo">PC</div>
+    <h2>Welcome Back</h2>
+    <p>Login to your PitchCraft account</p>
+
+    <form id="loginForm">
+      <input type="email" id="email" placeholder="Email address" required />
+      <input type="password" id="password" placeholder="Password" required />
+
+      <div class="actions">
+        <a href="#">Forgot password?</a>
+      </div>
+
+     <a href="./pitch page/pitchpage.html"> <button type="submit">Sign In</button></a>
+
+      <div class="extra-links">
+        Don’t have an account? <a href="#">Sign up</a>
+      </div>
+    </form>
+
+    <footer>
+      © 2025 PitchCraft — Made with 💙 by You
+    </footer>
+  </div>
+
+  <!-- Optional JS for form behavior -->
+  <script>
+    const form = document.getElementById("loginForm");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+
+      if (!email || !password) {
+        alert("Please fill in all fields.");
+        return;
+      }
+
+      // Temporary login simulation
+      alert(`Welcome, ${email.split("@")[0]}!`);
+      form.reset();
+    });
+  </script>
+</body>
+</html>

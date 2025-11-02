@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PitchCraft | Create Pitch</title>
+  <link rel="stylesheet" href="pitchpage.css">
+</head>
+
+<body>
+  <div class="container">
+    <div class="logo">PC</div>
+    <h2>Create Your Pitch</h2>
+
+    <form id="pitchForm">
+      <label for="idea">Startup Idea</label>
+      <textarea id="idea" rows="3" placeholder="Describe your startup idea..." required></textarea>
+
+      <label for="tone">Tone</label>
+      <select id="tone" required>
+        <option value="">Select tone</option>
+        <option>Professional</option>
+        <option>Friendly</option>
+        <option>Bold</option>
+        <option>Innovative</option>
+      </select>
+
+      <label for="industry">Industry</label>
+      <input type="text" id="industry" placeholder="e.g. Tech, Health, Education" />
+
+      <button type="submit">Generate Pitch</button>
+    </form>
+
+    <footer>© 2025 PitchCraft — Empowering your startup ideas 💡</footer>
+  </div>
+
+  <script>
+    const form = document.getElementById("pitchForm");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const idea = document.getElementById("idea").value.trim();
+      const tone = document.getElementById("tone").value;
+      const industry = document.getElementById("industry").value.trim();
+
+      if (!idea || !tone) {
+        alert("Please fill in all required fields!");
+        return;
+      }
+
+      // ✨ Generate pitch data
+      const pitchData = {
+        name: idea.split(" ")[0] + " Labs",
+        tagline: `Innovating the future of ${industry || "business"} with ${idea.split(" ")[0]}.`,
+        pitch: `${idea} is a groundbreaking solution designed to revolutionize the ${industry || "market"} space by offering efficiency, creativity, and impact.`,
+        tone,
+      };
+
+      // 💾 Save data
+      localStorage.setItem("generatedPitch", JSON.stringify(pitchData));
+
+      // 🔁 Redirect (make sure generated-pitch.html exists in same folder)
+      window.location.href = "generated-pitch.html";
+    });
+  </script>
+</body>
+</html>
